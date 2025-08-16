@@ -1,13 +1,15 @@
 // loaders/postgres.ts
-import { Pool } from 'pg';
-import config from '../config/index.js';
+import db from "../config/db.js";
+import logger from "../utils/logger.js";
 
-const pool = new Pool({
-  host: config.db.host,
-  port: config.db.port,
-  user: config.db.user,
-  password: config.db.password,
-  database: config.db.name,
-});
-
-export default pool;
+export default async function initDB(){
+  try{
+    const client = await db.getClient();
+    await client.query("SELECT 1 + 1");
+    client.release();
+    logger.info("Connected to database");
+  }catch(err){
+    logger.error("Error connecting to database", err);
+    process.exit(1);
+  }
+}

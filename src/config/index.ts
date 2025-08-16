@@ -11,5 +11,6 @@ export default {
     user: process.env.DB_USER || "postgres",
     password: process.env.DB_PASSWORD || "password",
     name: process.env.DB_NAME || "bookmyshow",
+    ssl: process.env.DB_SSL === "true",
   },
 };

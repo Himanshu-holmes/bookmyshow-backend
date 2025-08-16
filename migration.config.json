@@ -1,0 +1,6 @@
+
+
+{
+  "migrations-dir": "./dist/migrations",
+  "migrations-table": "pgmigrations"
+}

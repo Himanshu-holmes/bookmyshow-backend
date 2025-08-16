@@ -19,6 +19,7 @@ jspm_packages/
 # Build outputs
 dist/
 build/
+dist-migrations/
 
 # Environment variables
 .env
