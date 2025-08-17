@@ -1,7 +1,7 @@
 interface MoviesRepository {
+    createMovie(movieData:any): Promise<any>;
     getAllMovies(): Promise<any>;
     getMovieById(id: number): Promise<any>;
-    createMovie(movieData:any): Promise<any>;
     updateMovie(id: number, movieData: any): Promise<any>;
     deleteMovie(id: number): Promise<any>;
 
@@ -22,8 +22,8 @@ interface UserRepository {
     deleteUser(id: number): Promise<any>; 
 }
 interface VenueRepository {
-    getAllVenues(): Promise<any>;
     createVenue(venueData: any): Promise<any>;
+    getAllVenues(): Promise<any>;
     getVenueById(id: number): Promise<any>;
     updateVenue(id: number, venueData: any): Promise<any>;
     deleteVenue(id: number): Promise<any>;
