@@ -10,14 +10,16 @@
     "clean": "rimraf ./dist",
     "build": "pnpm run clean && tsc && copyfiles -u 1 \"src/**/*.sql\" dist",
     "migrate:up": "pnpm run build && node-pg-migrate up --config-file migration.config.json",
-    "migrate:down": "pnpm run build && node-pg-migrate up --config-file migration.config.json",
-    "migrate:create": "pnpm run build && node-pg-migrate create --config-file migration.config.json"
+    "migrate:down": "pnpm run build && node-pg-migrate down --config-file migration.config.json",
+    "migrate:create": "node-pg-migrate create --migrations-dir src/migrations --migration-file-template src/migrations/template.ts --migration-file-language ts"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "packageManager": "pnpm@10.13.1",
   "dependencies": {
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.14.2",
     "cors": "^2.8.5",
     "dotenv": "^17.2.1",
     "express": "^5.1.0",

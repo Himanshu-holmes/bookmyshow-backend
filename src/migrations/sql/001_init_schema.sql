@@ -1,3 +1,16 @@
+-- create ENUM for user role
+CREATE TYPE user_role AS ENUM ('USER', 'VENUE_OWNER', 'ADMIN');
+-- users table
+CREATE TABLE users (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    email VARCHAR(255) UNIQUE NOT NULL,
+    password_hash VARCHAR(255) NOT NULL,
+    phone_number VARCHAR(15),
+    role VARCHAR(20) user_role DEFAULT 'USER',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
 -- movies table
 CREATE TABLE movies (
     id SERIAL PRIMARY KEY,
@@ -22,18 +35,30 @@ CREATE TABLE venues (
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP 
 );
 
+-- screens table
+
+CREATE TABLE screens (
+    id SERIAL PRIMARY KEY,
+    venue_id INT NOT NULL,
+    name VARCHAR(50) NOT NULL,
+    total_seats INT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (venue_id) REFERENCES venues(id) ON DELETE CASCADE
+);
+
 -- shows table
 CREATE TABLE shows (
     id SERIAL PRIMARY KEY,
     movie_id INT NOT NULL,
-    venue_id INT NOT NULL,
+    screen_id INT NOT NULL,
     start_time TIMESTAMP NOT NULL,
     end_time TIMESTAMP NOT NULL,
-    price DECIMAL(10, 2) NOT NULL,
+    base_price DECIMAL(10, 2) NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (movie_id) REFERENCES movies(id) ON DELETE CASCADE,
-    FOREIGN KEY (venue_id) REFERENCES venues(id) ON DELETE CASCADE
+    FOREIGN KEY (screen_id) REFERENCES screens(id) ON DELETE CASCADE
 );
 
 -- seat_types table
@@ -47,23 +72,12 @@ CREATE TABLE seat_types (
 -- seats table
 CREATE TABLE seats (
     id SERIAL PRIMARY KEY,
-    venue_id INT NOT NULL,
+    screen_id INT NOT NULL,
     seat_number VARCHAR(10) NOT NULL,
     seat_type_id INT NOT NULL,
-    FOREIGN KEY (venue_id) REFERENCES venues(id) ON DELETE CASCADE,
+    FOREIGN KEY (screen_id) REFERENCES screens(id) ON DELETE CASCADE,
     FOREIGN KEY (seat_type_id) REFERENCES seat_types(id) ON DELETE CASCADE,
-    UNIQUE (venue_id, seat_number)
-);
-
--- users table
-CREATE TABLE users (
-    id SERIAL PRIMARY KEY,
-    name VARCHAR(255) NOT NULL,
-    email VARCHAR(255) UNIQUE NOT NULL,
-    password_hash VARCHAR(255) NOT NULL,
-    phone_number VARCHAR(15),
-     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    UNIQUE (screen_id, seat_number)
 );
 
 -- create ENUM for booking status
@@ -91,6 +105,7 @@ CREATE TABLE booking_seats (
     FOREIGN KEY (seat_id) REFERENCES seats(id) ON DELETE CASCADE,
     UNIQUE (booking_id, seat_id)
 );
+
 
 -- Create indexes for performance
 CREATE INDEX idx_shows_movie_id ON shows(movie_id);
