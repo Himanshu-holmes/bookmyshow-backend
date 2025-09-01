@@ -1,51 +1,32 @@
 {
-  // Visit https://aka.ms/tsconfig to read more about this file
   "compilerOptions": {
-    // File Layout
-    "rootDir": "./src",
-    "outDir": "./dist",
+    /* Basic Options */
+    "target": "ES2020",                       // The version of JavaScript the output will be compatible with.
+    "module": "commonjs",                      // The module system to use for the output. THE KEY SETTING.
+    "outDir": "./dist",                        // Where to output the compiled JavaScript.
+    "rootDir": "./src",                        // The root directory of your source files.
 
-    // Environment Settings
-    // See also https://aka.ms/tsconfig/module
-    "module": "nodenext",
-    "target": "esnext",
-    "types": [],
-    // For nodejs:
-    // "lib": ["esnext"],
-    // "types": ["node"],
-    // and npm install -D @types/node
+    /* Strict Type-Checking Options */
+    "strict": true,                            // Enable all strict type-checking options.
 
-    // Other Outputs
-    "sourceMap": false,
-    "declaration": false,
-    "declarationMap": false,
+    /* Module Resolution Options */
+    "moduleResolution": "node",                // How TypeScript looks up files from a given module specifier. 'node' is standard for CommonJS.
+    "esModuleInterop": true,                   // Enables compatibility with CommonJS modules that use `module.exports`. Crucial for many libraries.
 
-    // Stricter Typechecking Options
-    "noUncheckedIndexedAccess": true,
-    "exactOptionalPropertyTypes": true,
+    /* Decorator Options (Required for class-validator, etc.) */
+    "experimentalDecorators": true,            // Enables experimental support for decorators.
+    "emitDecoratorMetadata": true,  
+               // Enables experimental support for emitting type metadata for decorators.
 
-    // Style Options
-    // "noImplicitReturns": true,
-    // "noImplicitOverride": true,
-    // "noUnusedLocals": true,
-    // "noUnusedParameters": true,
-    // "noFallthroughCasesInSwitch": true,
-    // "noPropertyAccessFromIndexSignature": true,
-
-    "emitDecoratorMetadata": true,
-    "experimentalDecorators": true,
-
-    // Recommended Options
-    "strict": true,
-    "jsx": "react-jsx",
-    "verbatimModuleSyntax": true,
-    "isolatedModules": true,
-    "noUncheckedSideEffectImports": true,
-    "moduleDetection": "force",
-    "skipLibCheck": true
+    /* Advanced Options */
+    "forceConsistentCasingInFileNames": true,  // Disallow inconsistently-cased references to the same file.
+    "skipLibCheck": true   ,                    // Skip type checking of all declaration files (*.d.ts).
   },
-    "ts-node": {
-    "esm": true,
-    "experimentalSpecifierResolution": "node"
-  }
+  "include": [
+    "src/**/*"                                 // Specifies which files TypeScript should compile.
+  ],
+  "exclude": [
+    "node_modules",                            // Specifies files to be excluded from compilation.
+    "**/*.test.ts"                             // We don't need to compile test files into the final build.
+  ]
 }

@@ -1,6 +1,6 @@
 // loaders/postgres.ts
-import db from "../config/db.js";
-import logger from "../common/utils/logger.js";
+import db from "../config/db";
+import logger from "../common/utils/logger";
 
 export default async function initDB() {
   try {

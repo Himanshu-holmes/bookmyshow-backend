@@ -1,7 +1,7 @@
 import { plainToInstance } from "class-transformer";
 import { validate, ValidationError } from "class-validator";
 import type { Request, Response, NextFunction, RequestHandler } from "express";
-import { HttpError } from "../errors/http.errors.js"
+import { HttpError } from "../errors/http.errors"
 
 type RequestProperty = "body" | "query" | "params";
 

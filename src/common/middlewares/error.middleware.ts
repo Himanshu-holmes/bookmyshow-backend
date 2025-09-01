@@ -1,6 +1,6 @@
 import type { NextFunction, Request, Response } from "express";
-import logger from "../utils/logger.js";
-import { HttpError } from "../errors/http.errors.js";
+import logger from "../utils/logger";
+import { HttpError } from "../errors/http.errors";
 
 
 export default function errorMiddleware(

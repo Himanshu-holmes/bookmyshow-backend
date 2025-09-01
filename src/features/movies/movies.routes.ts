@@ -1,9 +1,9 @@
 import { Router } from "express";
-import {MovieController} from "./movies.controller.js"
-import { validationMiddleware } from "../../common/middlewares/validation.middleware.js";
-import { CreateMovieDto } from "./dto/create-movies.dto.js";
-import { UpdateMovieDto } from "./dto/update-movies.dto.js";
-import { ParamIdDto } from "../../common/dto/params-id.dto.js";
+import {MovieController} from "./movies.controller"
+import { validationMiddleware } from "../../common/middlewares/validation.middleware";
+import { CreateMovieDto } from "./dto/create-movies.dto";
+import { UpdateMovieDto } from "./dto/update-movies.dto";
+import { ParamIdDto } from "../../common/dto/params-id.dto";
 
 const movieController = new MovieController();
 const movieRouter = Router()
@@ -12,7 +12,7 @@ const movieRouter = Router()
 movieRouter.post(
     "/",
     validationMiddleware(CreateMovieDto, "body"), // <-- Validate req.body
-    movieController.create
+    movieController.create.bind(movieController)
 )
 
 // For UPDATING a movie (fields are optional)

@@ -1,18 +1,19 @@
-import type { CreateMovieDto } from "./dto/create-movies.dto.js";
-import type { Movie } from "./movies.model.js";
+import type { CreateMovieDto } from "./dto/create-movies.dto";
+import  { Movie } from "./movies.model";
 
-import logger from "../../common/utils/logger.js";
+import logger from "../../common/utils/logger";
 import {
   ConflictError,
   InternalServerError,
-} from "../../common/errors/http.errors.js";
-import { MovieRepository } from "./movies.repository.js";
+} from "../../common/errors/http.errors";
+import { MovieRepository } from "./movies.repository";
 
 export class MovieService {
   private movieRepository = new MovieRepository();
 
   public async createMovie(movieData: CreateMovieDto): Promise<Movie> {
     try {
+      console.log("movie data in service", movieData);
       // 3. The service recieves the DTO.
 
       // The service knows that the repository's `create` method
@@ -24,6 +25,7 @@ export class MovieService {
 
       return createdMovie;
     } catch (error) {
+      
       // 2. If the repository throws an error, we catch it here.
       // 3. We check if the error is a known type. For example, a duplicate key error.
       // The `isDuplicateKeyError` function is a placeholder for your specific DB/ORM check.

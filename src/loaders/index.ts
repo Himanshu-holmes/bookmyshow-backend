@@ -1,6 +1,6 @@
 import type { Application } from "express";
-import initDB from "./db.js";
-import expressLoader from "./express.js";
+import initDB from "./db";
+import expressLoader from "./express";
 
 export default async(app: Application)=>{
     await initDB();

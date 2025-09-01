@@ -2,12 +2,11 @@ import { Type } from "class-transformer";
 import {
   IsString,
   IsNotEmpty,
-  IsInt,
-  IsDate,
   IsNumber,
   Min,
   Max,
-  isInt,
+  IsInt,
+  IsDate,
 } from "class-validator";
 
 // We need a way to tell TypeScript, "I know what I'm doing. A framework(nestjs) or library(class-transformer) will handle the initialization of these properties. Please don't worry about it."
@@ -28,8 +27,8 @@ export class CreateMovieDto {
   @IsString()
   language!: string;
 
-  @Type(() => Date)
   @IsDate()
+  @Type(() => Date)
   release_date!: Date;
 
   @IsString()
